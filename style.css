@@ -46,7 +46,7 @@ h1{font:500 min(11.5vw,19svh)/1.12 windsong,cursive;color:var(--lilac);white-spa
 .hero-cta .ghost{background:#0d3a3766}
 @media (orientation:portrait){
  .hero{background:linear-gradient(#17625f,#3c8783 34%,#5b999b 55%)}
- .hero-photo img{height:76%;bottom:-3%;object-position:50% 0;-webkit-mask-image:linear-gradient(transparent 0,#000a 12%,#000 22%);mask-image:linear-gradient(transparent 0,#000a 12%,#000 22%)}
+ .hero-photo img{height:76%;bottom:-3%;object-position:61% 0;-webkit-mask-image:linear-gradient(transparent 0,#000a 12%,#000 22%);mask-image:linear-gradient(transparent 0,#000a 12%,#000 22%)}
  h1{display:block;font-size:min(12vw,9svh);line-height:1.05}.ln{margin:-.13em 0}.l1{translate:-.45em 0}.l2{translate:-.08em 0}
  .hero-text{top:clamp(24px,5svh,64px)}
 }
