@@ -1,13 +1,11 @@
-/* Nhạc nền. Thử phát ngay khi mở trang; nếu trình duyệt chặn tiếng thì phát ở lần chạm đầu tiên. */
+/* Nhạc nền. Lần nào vào trang cũng bật sẵn; trình duyệt chặn tiếng thì phát ở lần chạm đầu tiên. Tắt chỉ có tác dụng trong lần xem đó. */
 (() => {
 'use strict';
-const KEY = 'bkhc-nhac', VOL = .45;
+const VOL = .6;
 const disc = document.getElementById('disc'), songs = [...document.querySelectorAll('#songs button')], toastEl = document.getElementById('toast');
 const title = i => songs[i].firstElementChild.textContent, artist = i => songs[i].lastElementChild.textContent;
-const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const save = v => { try { localStorage.setItem(KEY, v); } catch { /* bỏ qua */ } };
 const au = new Audio(); au.preload = 'auto';
-let k = 0, wanted = saved() !== 'off', armed = false, greeted = false, fails = 0, fade;
+let k = 0, wanted = true, armed = false, greeted = false, fails = 0, fade;
 
 function say(m) { toastEl.textContent = m; toastEl.classList.add('on'); setTimeout(() => toastEl.classList.remove('on'), 3200); }
 function pick(i) { k = (i + songs.length) % songs.length; au.src = songs[k].dataset.src; }
@@ -23,9 +21,8 @@ const first = e => { if (e.target.closest && e.target.closest('#disc,#songs')) r
 function arm() { if (!armed) { armed = true; EV.forEach(t => document.addEventListener(t, first, { capture: true, passive: true })); } }
 function disarm() { if (armed) { armed = false; EV.forEach(t => document.removeEventListener(t, first, { capture: true })); } }
 
-/* Bị chặn tiếng ngay khi mở trang: hiện nút "Mở album", chạm là vào trang cùng nhạc */
+/* Màn hình "Mở album" bật sẵn trong index.html; chạm là vào trang cùng nhạc */
 const body = document.body;
-function gate() { if (scrollY < innerHeight * .3 && !body.classList.contains('lock')) { body.classList.add('gate'); } }
 function openUp() { if (body.classList.contains('gate')) { body.classList.remove('gate'); body.classList.add('opened'); } }
 
 function paint() {
@@ -45,14 +42,14 @@ au.addEventListener('error', () => { if (++fails < songs.length && wanted && !au
 if ('mediaSession' in navigator) {
   const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch { /* không hỗ trợ */ } };
   on('nexttrack', () => next(1)); on('previoustrack', () => next(-1));
-  on('play', () => { wanted = true; save('on'); start(); }); on('pause', () => { wanted = false; save('off'); au.pause(); });
+  on('play', () => { wanted = true; start(); }); on('pause', () => { wanted = false; au.pause(); });
 }
 
 const failed = ok => { if (!ok) say('Chưa phát được nhạc. Kiểm tra mạng rồi bấm lại.'); };
-disc.onclick = () => { if (!au.paused && wanted) { wanted = false; save('off'); disarm(); stop(); paint(); } else { wanted = true; save('on'); if (au.error) pick(k); start().then(failed); } };
-songs.forEach((b, i) => b.onclick = () => { wanted = true; save('on'); if (i !== k || au.error) pick(i); else if (!au.paused) au.currentTime = 0; start().then(failed); });
+disc.onclick = () => { if (!au.paused && wanted) { wanted = false; disarm(); stop(); paint(); } else { wanted = true; if (au.error) pick(k); start().then(failed); } };
+songs.forEach((b, i) => b.onclick = () => { wanted = true; if (i !== k || au.error) pick(i); else if (!au.paused) au.currentTime = 0; start().then(failed); });
 
 disc.hidden = false; if (wanted) arm();
 pick(0); paint();
-if (wanted) start().then(ok => { if (!ok && armed) gate(); });
+start().then(ok => { if (ok) openUp(); });
 })();

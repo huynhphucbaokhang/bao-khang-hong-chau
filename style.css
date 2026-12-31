@@ -161,3 +161,4 @@ h1{font:500 min(11.5vw,19svh)/1.12 windsong,cursive;color:var(--lilac);white-spa
 .open{display:none;padding:0 36px;font-size:1.0625rem}
 .gate{overflow:hidden;cursor:pointer}.gate .hero-cta>*,.gate .disc{display:none}.gate .hero-cta .open{display:inline-flex}
 .opened .hero-cta>*{animation:rise .6s var(--out) backwards}.opened .hero-cta>:last-child{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:700px){.hero-cta{bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px))}}
