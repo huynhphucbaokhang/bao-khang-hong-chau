@@ -1,50 +1,54 @@
-/* Nhạc nền bằng trình phát YouTube chính thức. Thử tự phát ngay; nếu trình duyệt chặn thì phát ở lần chạm đầu tiên. */
+/* Nhạc nền. Thử phát ngay khi mở trang; nếu trình duyệt chặn tiếng thì phát ở lần chạm đầu tiên. */
 (() => {
 'use strict';
-const ID = 'b8H_llTOxoI', KEY = 'bkhc-nhac', VOL = 45;
+const KEY = 'bkhc-nhac', VOL = .45;
 const disc = document.getElementById('disc'), songs = [...document.querySelectorAll('#songs button')], toastEl = document.getElementById('toast');
+const title = i => songs[i].firstElementChild.textContent, artist = i => songs[i].lastElementChild.textContent;
 const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const save = v => { try { localStorage.setItem(KEY, v); } catch { /* bỏ qua */ } };
-let yt = null, ready = false, playing = false, wanted = saved() !== 'off', armed = false, greeted = false, fade, clock, check;
+const au = new Audio(); au.preload = 'auto';
+let k = 0, wanted = saved() !== 'off', armed = false, greeted = false, fails = 0, fade;
 
-const EV = ['pointerup', 'touchend', 'click', 'keydown'];
-const first = e => { if (e.target.closest && e.target.closest('#disc,#songs')) return; if (wanted && ready && !playing) start(); };
+function say(m) { toastEl.textContent = m; toastEl.classList.add('on'); setTimeout(() => toastEl.classList.remove('on'), 3200); }
+function pick(i) { k = (i + songs.length) % songs.length; au.src = songs[k].dataset.src; }
+function fadeTo(v, done) { clearInterval(fade); fade = setInterval(() => { const d = v - au.volume; if (Math.abs(d) < .03) { au.volume = v; clearInterval(fade); if (done) done(); } else au.volume += Math.sign(d) * .025; }, 60); }
+function start() {
+  if (au.paused) au.volume = 0; fadeTo(VOL);
+  return au.play().then(() => { disarm(); return true; }, e => { if (e.name === 'NotAllowedError' && wanted) arm(); return false; });
+}
+function stop() { fadeTo(0, () => au.pause()); /* iPhone không cho chỉnh âm lượng */ setTimeout(() => { if (!wanted) au.pause(); }, 900); }
+
+const EV = ['touchend', 'click', 'keydown'];
+const first = e => { if (e.target.closest && e.target.closest('#disc,#songs')) return; if (wanted && au.paused) start(); };
 function arm() { if (!armed) { armed = true; EV.forEach(t => document.addEventListener(t, first, { capture: true, passive: true })); } }
 function disarm() { if (armed) { armed = false; EV.forEach(t => document.removeEventListener(t, first, { capture: true })); } }
 
-function start(t) {
-  yt.unMute(); if (t !== undefined) yt.seekTo(t, true); yt.playVideo();
-}
-function fadeIn() { clearInterval(fade); let v = 0; yt.setVolume(0); fade = setInterval(() => { v += 3; yt.setVolume(Math.min(v, VOL)); if (v >= VOL) clearInterval(fade); }, 120); }
-function song() { const t = yt.getCurrentTime ? yt.getCurrentTime() : 0; let k = 0; songs.forEach((b, i) => { if (+b.dataset.t <= t + .5) k = i; }); return k; }
 function paint() {
-  disc.setAttribute('aria-pressed', playing);
-  const k = playing ? song() : -1, name = k < 0 ? '' : songs[k].firstChild.textContent;
-  songs.forEach((b, i) => { b.classList.toggle('on', i === k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  const l = playing ? `Tắt nhạc (đang phát ${name})` : 'Bật nhạc'; disc.setAttribute('aria-label', l); disc.title = l;
-  return name;
+  const on = !au.paused && wanted;
+  disc.setAttribute('aria-pressed', on); disc.title = on ? `Tắt nhạc (đang phát ${title(k)})` : 'Bật nhạc'; disc.setAttribute('aria-label', disc.title);
+  songs.forEach((b, i) => { const c = on && i === k; b.classList.toggle('on', c); if (c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
-function state(e) {
-  const was = playing;
-  if (e.data === 1) playing = true; else if (e.data === 2 || e.data === 0 || e.data === 5) playing = false; else return;
-  clearInterval(clock); if (playing) { clearTimeout(check); disarm(); clock = setInterval(paint, 1000); if (!was) fadeIn(); }
-  const name = paint();
-  if (playing && !greeted && toastEl) { greeted = true; toastEl.textContent = `Đang phát: ${name}, Vũ Thịnh`; toastEl.classList.add('on'); setTimeout(() => toastEl.classList.remove('on'), 3200); }
+au.addEventListener('playing', () => {
+  fails = 0; paint();
+  if (!greeted) { greeted = true; say(`Đang phát: ${title(k)}, ${artist(k)}`); }
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: title(k), artist: artist(k), album: 'Album cưới Bảo Khang & Hồng Châu', artwork: [{ src: 'og2.jpg', sizes: '1200x630', type: 'image/jpeg' }] });
+});
+au.addEventListener('pause', paint);
+const next = d => { pick(k + d); if (wanted) start(); };
+au.addEventListener('ended', () => next(1));
+au.addEventListener('error', () => { if (++fails < songs.length && wanted && !au.paused) next(1); else paint(); });
+if ('mediaSession' in navigator) {
+  const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch { /* không hỗ trợ */ } };
+  on('nexttrack', () => next(1)); on('previoustrack', () => next(-1));
+  on('play', () => { wanted = true; save('on'); start(); }); on('pause', () => { wanted = false; save('off'); au.pause(); });
 }
-function broken() { disc.hidden = true; disarm(); }
-/* Có máy chỉ cho phát khi chạm thẳng vào trình phát: đưa người xem tới đó */
-function verify() { clearTimeout(check); check = setTimeout(() => { if (!playing && wanted && !document.body.classList.contains('lock')) document.getElementById('nhac').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 3500); }
 
-disc.onclick = () => { if (!ready) return; if (playing) { wanted = false; save('off'); disarm(); clearInterval(fade); yt.pauseVideo(); } else { wanted = true; save('on'); start(); verify(); } };
-songs.forEach(b => b.onclick = () => { if (!ready) return; wanted = true; save('on'); start(+b.dataset.t); verify(); });
+const failed = ok => { if (!ok) say('Chưa phát được nhạc. Kiểm tra mạng rồi bấm lại.'); };
+disc.onclick = () => { if (!au.paused && wanted) { wanted = false; save('off'); disarm(); stop(); paint(); } else { wanted = true; save('on'); if (au.error) pick(k); start().then(failed); } };
+songs.forEach((b, i) => b.onclick = () => { wanted = true; save('on'); if (i !== k || au.error) pick(i); else if (!au.paused) au.currentTime = 0; start().then(failed); });
 
-window.onYouTubeIframeAPIReady = () => {
-  yt = new YT.Player('yt', {
-    videoId: ID, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
-    playerVars: { autoplay: 0, controls: 1, loop: 1, playlist: ID, playsinline: 1, rel: 0, origin: location.origin },
-    events: { onReady() { ready = true; disc.hidden = false; const f = yt.getIframe(); f.title = 'Trình phát nhạc cưới của Vũ Thịnh'; if (wanted) { arm(); start(); } }, onStateChange: state, onError: broken }
-  });
-};
-const load = () => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = broken; document.head.append(s); };
-document.readyState === 'complete' ? load() : addEventListener('load', load);
+disc.hidden = false; if (wanted) arm();
+const boot = () => { if (!au.src) pick(0); if (wanted && au.paused) start(); };
+document.readyState === 'complete' ? boot() : addEventListener('load', boot);
+pick(0); paint();
 })();

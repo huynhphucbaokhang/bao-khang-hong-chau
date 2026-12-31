@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e2688f' d='M12 21C5 15.5 2.5 12 2.5 8.300A5 5 0 0 1 12 6a5 5 0 0 1 9.5 2.300C21.5 12 19 15.5 12 21z'/%3E%3C/svg%3E">
 <link rel="preload" href="f/windsong-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f/windsong-vietnamese-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,19 +55,18 @@
   </section>
 
   <section class="music" id="nhac" aria-labelledby="nhacT">
-    <div class="player"><div id="yt"></div></div>
     <div>
       <h2 id="nhacT">Nhạc cưới</h2>
-      <p>Những bản tình ca của <a href="https://www.youtube.com/watch?v=b8H_llTOxoI" target="_blank" rel="noopener">Vũ Thịnh</a>. Chọn bài bạn muốn nghe, nhạc vẫn phát khi bạn xem ảnh.</p>
-      <ol id="songs">
-        <li><button data-t="0"><b>Đồng Điệu</b><span>Vũ Thịnh</span></button></li>
-        <li><button data-t="227"><b>Độc Chiếm Vẻ Đẹp Em</b><span>Vũ Thịnh</span></button></li>
-        <li><button data-t="452"><b>Khung Trời Của Anh</b><span>Vũ Thịnh ft. Bùi Duy Ngọc</span></button></li>
-        <li><button data-t="656"><b>Mình Cùng Nhau Yêu Đương Đi</b><span>Vũ Thịnh ft. Panny</span></button></li>
-        <li><button data-t="857"><b>Cầu Được Ước Thấy</b><span>Vũ Thịnh</span></button></li>
-        <li><button data-t="1086"><b>Thật May Mắn</b><span>Vũ Thịnh</span></button></li>
-      </ol>
+      <p>Những bản tình ca của <a href="https://www.youtube.com/watch?v=b8H_llTOxoI" target="_blank" rel="noopener">Vũ Thịnh</a>. Bấm vào tên bài để nghe.</p>
     </div>
+    <ol id="songs">
+        <li><button data-src="nhac/1-dong-dieu.m4a"><b>Đồng Điệu</b><span>Vũ Thịnh</span></button></li>
+        <li><button data-src="nhac/2-doc-chiem-ve-dep-em.m4a"><b>Độc Chiếm Vẻ Đẹp Em</b><span>Vũ Thịnh</span></button></li>
+        <li><button data-src="nhac/3-khung-troi-cua-anh.m4a"><b>Khung Trời Của Anh</b><span>Vũ Thịnh ft. Bùi Duy Ngọc</span></button></li>
+        <li><button data-src="nhac/4-minh-cung-nhau-yeu-duong-di.m4a"><b>Mình Cùng Nhau Yêu Đương Đi</b><span>Vũ Thịnh ft. Panny</span></button></li>
+        <li><button data-src="nhac/5-cau-duoc-uoc-thay.m4a"><b>Cầu Được Ước Thấy</b><span>Vũ Thịnh</span></button></li>
+        <li><button data-src="nhac/6-that-may-man.m4a"><b>Thật May Mắn</b><span>Vũ Thịnh</span></button></li>
+    </ol>
   </section>
 
   <div id="album"></div>
@@ -126,6 +125,6 @@
 <noscript><p style="padding:2rem">Trang cần JavaScript để hiện album ảnh. Bạn hãy bật JavaScript rồi tải lại trang.</p></noscript>
 <script src="data.js"></script>
 <script src="app.js?v=4"></script>
-<script src="music.js?v=4"></script>
+<script src="music.js?v=5"></script>
 </body>
 </html>
