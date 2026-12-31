@@ -19,9 +19,14 @@ function start() {
 function stop() { fadeTo(0, () => au.pause()); /* iPhone không cho chỉnh âm lượng */ setTimeout(() => { if (!wanted) au.pause(); }, 900); }
 
 const EV = ['touchend', 'click', 'keydown'];
-const first = e => { if (e.target.closest && e.target.closest('#disc,#songs')) return; if (wanted && au.paused) start(); };
+const first = e => { if (e.target.closest && e.target.closest('#disc,#songs')) return; const g = document.body.classList.contains('gate'); if (g && e.type === 'touchend') return; /* đợi click, tránh chạm xuyên sang nút bên dưới */ openUp(); if (wanted && au.paused) start(); };
 function arm() { if (!armed) { armed = true; EV.forEach(t => document.addEventListener(t, first, { capture: true, passive: true })); } }
 function disarm() { if (armed) { armed = false; EV.forEach(t => document.removeEventListener(t, first, { capture: true })); } }
+
+/* Bị chặn tiếng ngay khi mở trang: hiện nút "Mở album", chạm là vào trang cùng nhạc */
+const body = document.body;
+function gate() { if (scrollY < innerHeight * .3 && !body.classList.contains('lock')) { body.classList.add('gate'); } }
+function openUp() { if (body.classList.contains('gate')) { body.classList.remove('gate'); body.classList.add('opened'); } }
 
 function paint() {
   const on = !au.paused && wanted;
@@ -48,7 +53,6 @@ disc.onclick = () => { if (!au.paused && wanted) { wanted = false; save('off'); 
 songs.forEach((b, i) => b.onclick = () => { wanted = true; save('on'); if (i !== k || au.error) pick(i); else if (!au.paused) au.currentTime = 0; start().then(failed); });
 
 disc.hidden = false; if (wanted) arm();
-const boot = () => { if (!au.src) pick(0); if (wanted && au.paused) start(); };
-document.readyState === 'complete' ? boot() : addEventListener('load', boot);
 pick(0); paint();
+if (wanted) start().then(ok => { if (!ok && armed) gate(); });
 })();
