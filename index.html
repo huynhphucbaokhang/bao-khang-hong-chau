@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảo Khang & Hồng Châu | Album cưới 24.12.2026</title>
+<meta name="description" content="Album ảnh Lễ Vu Quy của Bảo Khang và Hồng Châu, ngày 24.12.2026. Mời bạn xem, thả tim và tải ảnh về.">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="theme-color" content="#2f9a90">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bảo Khang & Hồng Châu | Album cưới">
+<meta property="og:description" content="955 khoảnh khắc ngày 24.12.2026. Mời bạn xem, thả tim và tải ảnh về.">
+<meta property="og:image" content="https://luisenguyen.github.io/bao-khang-hong-chau/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e2688f' d='M12 21C5 15.5 2.5 12 2.5 8.300A5 5 0 0 1 12 6a5 5 0 0 1 9.5 2.300C21.5 12 19 15.5 12 21z'/%3E%3C/svg%3E">
+<link rel="preload" href="f/windsong-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/windsong-vietnamese-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.500C5.5 15.4 3 12.2 3 8.700A4.7 4.7 0 0 1 12 6.700a4.7 4.7 0 0 1 9 2c0 3.5-2.5 6.7-9 11.800z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.200L12 15.300l4.5-4.500M5 19.500h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m-4 3.800L12 4l4 3.800M6.5 11H5v9h14v-9h-1.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.5-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.500v13m7-13v13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 5.500L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 5.500L16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.500l4.3 4.300L18.5 8"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+  <picture class="hero-photo">
+    <source media="(orientation:portrait)" srcset="hero-m.jpg">
+    <img src="hero-w.jpg" alt="Bảo Khang và Hồng Châu trong áo dài trắng, tựa đầu vào nhau trước phông hoa xanh ngọc" fetchpriority="high">
+  </picture>
+  <div class="hero-text">
+    <p class="occasion">Lễ Vu Quy</p>
+    <h1 aria-label="Bảo Khang và Hồng Châu"><span class="ln l1" aria-hidden="true">Bảo Khang</span><span class="ln l2" aria-hidden="true"><i>&amp;</i> Hồng Châu</span></h1>
+    <p class="date">24.12.2026 <span>16.11 Bính Ngọ</span></p>
+  </div>
+  <div class="hero-cta">
+    <a class="btn solid" href="#album">Xem ảnh</a>
+    <button class="btn ghost" id="playAll"><svg><use href="#i-play"/></svg>Trình chiếu</button>
+  </div>
+</header>
+
+<main>
+  <section class="picks" aria-labelledby="picksT">
+    <div class="wrap picks-head">
+      <h2 id="picksT">Khoảnh khắc nổi bật</h2>
+      <div class="arrows"><button class="round" id="pkPrev" aria-label="Xem ảnh trước"><svg><use href="#i-prev"/></svg></button><button class="round" id="pkNext" aria-label="Xem ảnh sau"><svg><use href="#i-next"/></svg></button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" role="group" aria-label="Ảnh nổi bật, cuộn ngang"></div>
+  </section>
+
+  <div id="album"></div>
+  <div class="bar">
+    <nav class="hours" id="hours" aria-label="Các chặng trong ngày"></nav>
+    <div class="tools">
+      <button class="tool" id="favBtn" aria-pressed="false"><svg class="h"><use href="#i-heart"/></svg><span class="lbl">Đã thả tim</span> <b id="favN">0</b></button>
+      <button class="tool" id="selBtn" aria-pressed="false"><svg><use href="#i-check"/></svg><span class="lbl">Chọn ảnh</span></button>
+    </div>
+  </div>
+  <div class="wrap favhead" id="favHead" hidden>
+    <h2>Ảnh bạn đã thả tim</h2>
+    <p id="favText"></p>
+    <div class="favacts"><button class="btn teal" id="favDl"></button><button class="btn line" id="favBack">Xem lại tất cả ảnh</button></div>
+  </div>
+  <div id="chapters"></div>
+</main>
+
+<footer class="bye">
+  <img src="p/0652.jpg" loading="lazy" alt="Bàn tay cô dâu giơ cao bó hoa rum vàng trắng ra ngoài cửa xe hoa">
+  <div>
+    <p class="thanks">Cảm ơn cả nhà</p>
+    <p>Cảm ơn mọi người đã đến, đã cười, đã ôm và đã nâng ly cùng Khang và Châu. Có ảnh nào của mình, bạn cứ tải về giữ nhé.</p>
+    <div class="byeacts"><button class="btn solid" id="shareSite"><svg><use href="#i-share"/></svg>Chia sẻ album</button><a class="btn ghost" href="#top">Về đầu trang</a></div>
+  </div>
+</footer>
+
+<div class="selbar" id="selbar" hidden>
+  <span id="selText">Chạm vào ảnh để chọn</span>
+  <button class="btn solid" id="selDl" disabled><svg><use href="#i-down"/></svg>Tải ảnh</button>
+  <button class="btn ghost" id="selX">Hủy</button>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh" hidden>
+  <div class="track" id="track"><figure></figure><figure></figure><figure></figure></div>
+  <div class="lbtop">
+    <span id="lbInfo" aria-live="polite"></span>
+    <span class="grow"></span>
+    <button class="ic" id="lbPlay" aria-label="Trình chiếu" title="Trình chiếu (phím cách)"><svg><use href="#i-play"/></svg></button>
+    <button class="ic" id="lbX" aria-label="Đóng" title="Đóng (Esc)"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <button class="ic side prev" id="lbPrev" aria-label="Ảnh trước"><svg><use href="#i-prev"/></svg></button>
+  <button class="ic side next" id="lbNext" aria-label="Ảnh sau"><svg><use href="#i-next"/></svg></button>
+  <div class="lbbot">
+    <button class="act heart" id="lbHeart" aria-pressed="false" title="Thả tim (H)"><svg><use href="#i-heart"/></svg><span>Thả tim</span></button>
+    <button class="act" id="lbDl" title="Tải ảnh (D)"><svg><use href="#i-down"/></svg><span>Tải về</span></button>
+    <button class="act" id="lbShare"><svg><use href="#i-share"/></svg><span>Chia sẻ</span></button>
+  </div>
+</div>
+
+<div class="job" id="job" hidden><div><span id="jobText" role="status"></span><i><b id="jobBar"></b></i></div><button class="btn ghost" id="jobX">Dừng</button></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<noscript><p style="padding:2rem">Trang cần JavaScript để hiện album ảnh. Bạn hãy bật JavaScript rồi tải lại trang.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
